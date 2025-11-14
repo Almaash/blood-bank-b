@@ -8,6 +8,9 @@ const { Pool } = pkg;
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
+   ssl: {
+    rejectUnauthorized: false, // REQUIRED for Railway
+  },
 });
 
 export const db = drizzle(pool, { schema });
